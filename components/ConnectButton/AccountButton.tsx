@@ -1,5 +1,6 @@
 import React from "react";
 import { Box, Button, Image, Text } from "@chakra-ui/react";
+import { Hex } from "viem";
 import { blo } from "blo";
 
 interface Props {
@@ -19,7 +20,7 @@ interface Props {
 
 const AccountImage = ({ account }: { account: Props["account"] }) => (
   <Image
-    src={account.ensAvatar ?? blo(account.address as `0x${string}`)}
+    src={account.ensAvatar ?? blo(account.address as Hex)}
     w="24px"
     h="24px"
     rounded={"full"}
