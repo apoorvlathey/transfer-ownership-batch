@@ -28,16 +28,16 @@ export default function Navbar({
             router.push("/");
           }}
         >
-          Web3 Starter
+          Ownership Batch transfer
         </Heading>
         <Center>
           <Heading
             mt={2}
-            fontSize={20}
+            fontSize={15}
             fontStyle={"italic"}
             fontWeight={"light"}
           >
-            Project tagline
+            Batch transfer ownership to the common testnet address
           </Heading>
         </Center>
       </Center>

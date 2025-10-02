@@ -11,7 +11,7 @@ import {
   darkTheme,
 } from "@rainbow-me/rainbowkit";
 import { WagmiProvider } from "wagmi";
-import { sepolia } from "wagmi/chains";
+import { baseSepolia } from "wagmi/chains";
 import { http } from "viem";
 
 const appName = "Web3 Starter Nextjs";
@@ -20,9 +20,9 @@ const projectId = process.env.NEXT_PUBLIC_WC_PROJECT_ID!;
 const config = getDefaultConfig({
   appName,
   projectId,
-  chains: [sepolia],
+  chains: [baseSepolia],
   transports: {
-    [sepolia.id]: http(),
+    [baseSepolia.id]: http(),
   },
 });
 
