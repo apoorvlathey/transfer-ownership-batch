@@ -1,39 +1,25 @@
 "use client";
 
-import { CacheProvider } from "@chakra-ui/next-js";
 import { ChakraProvider } from "@chakra-ui/react";
 import theme from "@/style/theme";
 import "@rainbow-me/rainbowkit/styles.css";
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
-  connectorsForWallets,
+  getDefaultConfig,
   RainbowKitProvider,
   darkTheme,
 } from "@rainbow-me/rainbowkit";
-import {
-  metaMaskWallet,
-  walletConnectWallet,
-  rainbowWallet,
-} from "@rainbow-me/rainbowkit/wallets";
-import { http, WagmiProvider, createConfig } from "wagmi";
+import { WagmiProvider } from "wagmi";
 import { sepolia } from "wagmi/chains";
+import { http } from "viem";
 
 const appName = "Web3 Starter Nextjs";
 const projectId = process.env.NEXT_PUBLIC_WC_PROJECT_ID!;
 
-const connectors = connectorsForWallets(
-  [
-    {
-      groupName: "Popular",
-      wallets: [metaMaskWallet, walletConnectWallet, rainbowWallet],
-    },
-  ],
-  { appName, projectId }
-);
-
-const config = createConfig({
-  connectors,
+const config = getDefaultConfig({
+  appName,
+  projectId,
   chains: [sepolia],
   transports: {
     [sepolia.id]: http(),
@@ -44,16 +30,14 @@ const queryClient = new QueryClient();
 
 export function Providers({ children }: { children: React.ReactNode }) {
   return (
-    <CacheProvider>
-      <ChakraProvider theme={theme}>
-        <WagmiProvider config={config}>
-          <QueryClientProvider client={queryClient}>
-            <RainbowKitProvider theme={darkTheme()} modalSize={"compact"}>
-              {children}
-            </RainbowKitProvider>
-          </QueryClientProvider>
-        </WagmiProvider>
-      </ChakraProvider>
-    </CacheProvider>
+    <ChakraProvider theme={theme}>
+      <WagmiProvider config={config}>
+        <QueryClientProvider client={queryClient}>
+          <RainbowKitProvider theme={darkTheme()} modalSize={"compact"}>
+            {children}
+          </RainbowKitProvider>
+        </QueryClientProvider>
+      </WagmiProvider>
+    </ChakraProvider>
   );
 }

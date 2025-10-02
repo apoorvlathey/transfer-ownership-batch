@@ -19,7 +19,7 @@
     "@fortawesome/free-solid-svg-icons": "^6.4.2",
     "@fortawesome/react-fontawesome": "^0.2.0",
     "@rainbow-me/rainbowkit": "^2.0.5",
-    "@tanstack/react-query": "^5.28.14",
+    "@tanstack/react-query": "^5.90.2",
     "@types/node": "20.2.5",
     "@types/react": "18.2.7",
     "@types/react-dom": "18.2.4",
@@ -38,12 +38,13 @@
     "react": "18.2.0",
     "react-dom": "18.2.0",
     "react-type-animation": "^3.1.0",
-    "typescript": "5.0.4",
-    "viem": "^2.9.9",
-    "wagmi": "^2.5.18"
+    "typescript": "5.9.3",
+    "viem": "^2.37.11",
+    "wagmi": "^2.17.5"
   },
   "devDependencies": {
     "lokijs": "^1.5.12",
     "pino-pretty": "^10.1.0"
-  }
+  },
+  "packageManager": "pnpm@9.12.0+sha512.4abf725084d7bcbafbd728bfc7bee61f2f791f977fd87542b3579dcb23504d170d46337945e4c66485cd12d588a0c0e570ed9c477e7ccdd8507cf05f3f92eaca"
 }
