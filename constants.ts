@@ -232,6 +232,10 @@ export const CURRENT_OWNER = "0x498E93Bc04955fCBAC04BCF1a3BA792f01Dbaa96";
 
 // New owner address (the one we're transferring to)
 export const NEW_OWNER = "0xdffFF8E2f8D94679F87940729a4CA9a94F241e46";
+// export const NEW_OWNER = "0xb06a64615842CbA9b3Bdb7e6F726F3a5BD20daC2";
+
+// Batch transfer chunk size
+export const CHUNK_SIZE = 10;
 
 // Ownable owner function ABI
 export const OWNER_ABI = [

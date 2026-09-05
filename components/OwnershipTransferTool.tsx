@@ -34,6 +34,7 @@ import {
   NEW_OWNER,
   OWNER_ABI,
   TRANSFER_OWNERSHIP_ABI,
+  CHUNK_SIZE,
 } from "@/constants";
 
 interface ContractStatus {
@@ -207,10 +208,10 @@ export default function OwnershipTransferTool() {
     (status) => status.needsTransfer && status.isOwnable
   );
 
-  // Function to chunk contracts into groups of 10
+  // Function to chunk contracts into groups of CHUNK_SIZE
   const chunkContracts = (
     contracts: ContractStatus[],
-    chunkSize: number = 10
+    chunkSize: number = CHUNK_SIZE
   ) => {
     const chunks = [];
     for (let i = 0; i < contracts.length; i += chunkSize) {
@@ -221,7 +222,7 @@ export default function OwnershipTransferTool() {
 
   // Create chunks of contracts to transfer
   const contractChunks = useMemo(() => {
-    return chunkContracts(contractsToTransfer, 10);
+    return chunkContracts(contractsToTransfer, CHUNK_SIZE);
   }, [contractsToTransfer]);
 
   // Send batch calls
@@ -619,7 +620,7 @@ export default function OwnershipTransferTool() {
         >
           {!connectedAddress
             ? "Connect Wallet to Transfer"
-            : contractsToTransfer.length > 10
+            : contractsToTransfer.length > CHUNK_SIZE
             ? `Transfer Ownerships (${contractsToTransfer.length} contracts in ${contractChunks.length} batches)`
             : `Transfer Ownerships Batch (${contractsToTransfer.length} contracts)`}
         </Button>
@@ -637,12 +638,12 @@ export default function OwnershipTransferTool() {
         <Text fontSize="sm" color="gray.600" mt={2}>
           This tool will transfer ownership of {contractsToTransfer.length}{" "}
           contracts owned by your connected wallet.
-          {contractsToTransfer.length > 10 && (
+          {contractsToTransfer.length > CHUNK_SIZE && (
             <>
               {" "}
               Due to wallet limitations, transfers will be split into{" "}
-              {contractChunks.length} batches of maximum 10 contracts each.
-              You&apos;ll need to confirm each batch in your wallet.
+              {contractChunks.length} batches of maximum {CHUNK_SIZE} contracts
+              each. You&apos;ll need to confirm each batch in your wallet.
             </>
           )}
         </Text>
@@ -670,7 +671,7 @@ export default function OwnershipTransferTool() {
         <Badge colorScheme="orange">
           🔄 Needs Transfer: {contractsToTransfer.length}
         </Badge>
-        {contractsToTransfer.length > 10 && (
+        {contractsToTransfer.length > CHUNK_SIZE && (
           <Badge colorScheme="cyan">📦 Batches: {contractChunks.length}</Badge>
         )}
         <Badge colorScheme="blue">
